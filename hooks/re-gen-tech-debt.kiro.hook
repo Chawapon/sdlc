@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Re-gen Tech Debt",
+  "description": "Scan the project source code against all items in .aidlc/reverse-engineer/debt.md. For each debt item, check if it has been fixed in the current codebase. Update tables with Fixed column (Y/N). If Severity/Risk is LOW or Medium, mark Fixed=Y automatically. Only HIGH and CRITICAL severity items require actual source code verification. Then regenerate the Debt tab in reverse-engineer.html.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read `.aidlc/reverse-engineer/debt.md`. For EACH item in every table (Debt Inventory, Complexity Hotspots, Coverage Gaps, Dependency Issues):\n\n1. If the item's Severity/Risk is LOW or Medium → mark Fixed = Y automatically (acceptable risk).\n2. If the item's Severity/Risk is HIGH or CRITICAL → check the actual source code/config to verify if the issue still exists or has been fixed. Mark Y if fixed, N if still present.\n3. Ensure a \"Fixed\" column exists in each table.\n\nThen update the Summary section:\n- Show count as \"X fixed, Y remaining (high/critical severity only)\"\n- The stat cards (Fixed / Remaining) should count from the Debt Inventory table so the numbers are consistent with the severity stat cards in the same section.\n\nAfter updating debt.md, also regenerate the Debt tab (`<section id=\"debt\">`) in `.aidlc/reverse-engineer/reverse-engineer.html` to match the updated debt.md content. Include the Fixed column in all HTML tables.\n\nRules:\n- Actually read the referenced files/locations to verify HIGH and CRITICAL severity items — do NOT guess.\n- If a file no longer exists, mark as Y (fixed by removal).\n- If a dependency version has been upgraded past the vulnerable version, mark as Y.\n- LOW/Medium severity = Y regardless of actual state.\n- Keep all existing content intact, only update the Fixed column values and Summary counts."
+  }
+}

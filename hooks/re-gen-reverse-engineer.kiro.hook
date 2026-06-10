@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Re-gen Reverse Engineer HTML",
+  "description": "Regenerate the reverse-engineer.html report by reading the HTML template from .kiro/skills/aidlc/assets/reverse-engineer-html-template.md and all .md files in .aidlc/reverse-engineer/, then outputting a fresh reverse-engineer.html",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Read the HTML template at `.kiro/skills/aidlc/assets/reverse-engineer-html-template.md`. Then read ALL .md files in `.aidlc/reverse-engineer/` (overview.md, modules.md, data-model.md, api-surface.md, business-rules.md, features.md, integrations.md, conventions.md, debt.md). Generate a complete `reverse-engineer.html` file at `.aidlc/reverse-engineer/reverse-engineer.html` by filling the template with the content from those .md files. Follow the template structure exactly."
+  }
+}
